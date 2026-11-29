@@ -28,7 +28,8 @@ jobs:
         run: |
           ICON_FILE=$(ls www/*512*.png www/*192*.png www/*.png 2>/dev/null | head -n 1)
           if [ -n "$ICON_FILE" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*dpi; do
               cp "$ICON_FILE" "$dir/ic_launcher.png" 2>/dev/null || true
               cp "$ICON_FILE" "$dir/ic_launcher_round.png" 2>/dev/null || true
               cp "$ICON_FILE" "$dir/ic_launcher_foreground.png" 2>/dev/null || true
