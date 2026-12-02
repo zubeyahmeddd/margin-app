@@ -1,5 +1,5 @@
 // Margin Notes service worker: makes the app load instantly and work fully offline.
-const V = 'margin-v4';
+const V = 'margin-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './app-config.json'];
 
 self.addEventListener('install', e => {
@@ -52,4 +52,13 @@ self.addEventListener('fetch', e => {
       return hit || net;
     })
   );
+});
+
+// Tapping a reminder notification brings the app to the front.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) return c.focus(); }
+    return self.clients.openWindow('./');
+  }));
 });
